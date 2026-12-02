@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <linearGradient id="p3-area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="p3-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="55%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="#080D18"/>
+  <rect x="26" y="24" width="748" height="472" rx="22" fill="#0E1525" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="26" y="24" width="128" height="472" rx="22" fill="#0B111E"/>
+  <rect x="46" y="48" width="88" height="28" rx="8" fill="#2563EB"/>
+  <text x="58" y="66" fill="#FFFFFF" font-family="monospace" font-weight="700" font-size="12">ORBIT B2B</text>
+  <g fill="#475569">
+    <rect x="46" y="102" width="88" height="10" rx="5" fill="#93C5FD"/>
+    <rect x="46" y="132" width="72" height="10" rx="5"/>
+    <rect x="46" y="162" width="82" height="10" rx="5"/>
+    <rect x="46" y="192" width="64" height="10" rx="5"/>
+    <rect x="46" y="222" width="78" height="10" rx="5"/>
+  </g>
+  <rect x="46" y="424" width="88" height="48" rx="12" fill="#17223B" stroke="#F59E0B" stroke-opacity="0.4"/>
+  <text x="56" y="444" fill="#FBBF24" font-family="monospace" font-size="10">LIVE SYNC</text>
+  <text x="56" y="460" fill="#E2E8F0" font-family="monospace" font-size="11">14ms OK</text>
+  <text x="178" y="64" fill="#F8FAFC" font-family="sans-serif" font-weight="800" font-size="22">ORBIT STUDIO · 票务与文创数据看板</text>
+  <rect x="650" y="44" width="100" height="28" rx="14" fill="#10B981" fill-opacity="0.16" stroke="#10B981"/>
+  <text x="668" y="62" fill="#34D399" font-family="monospace" font-size="11">● RUNNING</text>
+  <g transform="translate(178, 92)">
+    <rect width="180" height="96" rx="16" fill="#131D33" stroke="#3B82F6" stroke-opacity="0.45"/>
+    <text x="16" y="28" fill="#94A3B8" font-family="monospace" font-size="11">CHECK-IN TICKETS</text>
+    <text x="16" y="68" fill="#F8FAFC" font-family="sans-serif" font-weight="800" font-size="30">2,400+</text>
+    <text x="128" y="66" fill="#34D399" font-family="monospace" font-size="11">+18%</text>
+  </g>
+  <g transform="translate(374, 92)">
+    <rect width="180" height="96" rx="16" fill="#131D33" stroke="#22D3EE" stroke-opacity="0.45"/>
+    <text x="16" y="28" fill="#94A3B8" font-family="monospace" font-size="11">SCAN ACCURACY</text>
+    <text x="16" y="68" fill="#22D3EE" font-family="sans-serif" font-weight="800" font-size="30">98.4%</text>
+    <text x="116" y="66" fill="#93C5FD" font-family="monospace" font-size="11">0.3s/ea</text>
+  </g>
+  <g transform="translate(570, 92)">
+    <rect width="180" height="96" rx="16" fill="#221A12" stroke="#F59E0B" stroke-opacity="0.7"/>
+    <text x="16" y="28" fill="#FCD34D" font-family="monospace" font-size="11">LOW STOCK ALERT</text>
+    <text x="16" y="66" fill="#F59E0B" font-family="sans-serif" font-weight="800" font-size="26">XL · 12件</text>
+    <rect x="16" y="74" width="76" height="12" rx="6" fill="#F59E0B" fill-opacity="0.22"/>
+  </g>
+  <g transform="translate(178, 208)">
+    <rect width="380" height="262" rx="18" fill="#111A2E" stroke="#1E293B"/>
+    <text x="20" y="32" fill="#E2E8F0" font-family="monospace" font-size="12">HOURLY TRAFFIC CURVE</text>
+    <g stroke="#FFFFFF" stroke-opacity="0.06">
+      <line x1="20" y1="74" x2="360" y2="74"/><line x1="20" y1="128" x2="360" y2="128"/>
+      <line x1="20" y1="182" x2="360" y2="182"/><line x1="20" y1="236" x2="360" y2="236"/>
+    </g>
+    <path d="M 24 218 C 72 204, 96 142, 140 154 C 186 166, 214 82, 260 98 C 304 114, 326 64, 356 76 L 356 236 L 24 236 Z" fill="url(#p3-area)"/>
+    <path d="M 24 218 C 72 204, 96 142, 140 154 C 186 166, 214 82, 260 98 C 304 114, 326 64, 356 76" fill="none" stroke="url(#p3-line)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="260" cy="98" r="6" fill="#F8FAFC" stroke="#22D3EE" stroke-width="3"/>
+    <circle cx="356" cy="76" r="6" fill="#F8FAFC" stroke="#10B981" stroke-width="3"/>
+  </g>
+  <g transform="translate(574, 208)">
+    <rect width="176" height="262" rx="18" fill="#111A2E" stroke="#1E293B"/>
+    <text x="18" y="32" fill="#E2E8F0" font-family="monospace" font-size="12">MERCH MIX</text>
+    <rect x="24" y="156" width="22" height="80" rx="6" fill="#3B82F6"/>
+    <rect x="56" y="106" width="22" height="130" rx="6" fill="#22D3EE"/>
+    <rect x="88" y="76" width="22" height="160" rx="6" fill="#F59E0B"/>
+    <rect x="120" y="128" width="22" height="108" rx="6" fill="#10B981"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <pattern id="p8-halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.6" fill="#F97316" fill-opacity="0.22"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="520" fill="#FDF3E3"/>
+  <rect width="800" height="280" fill="url(#p8-halftone)"/>
+  <circle cx="212" cy="148" r="88" fill="#F97316" fill-opacity="0.88"/>
+  <circle cx="236" cy="134" r="64" fill="#FACC15" fill-opacity="0.72"/>
+  <g fill="#1E2B68">
+    <rect x="34" y="210" width="74" height="220" rx="6"/>
+    <rect x="120" y="170" width="86" height="260" rx="6"/>
+    <rect x="220" y="236" width="94" height="194" rx="6"/>
+    <path d="M 34 368 Q 200 280 390 368 L 390 430 L 34 430 Z" fill="#1E2B68"/>
+    <path d="M 96 430 A 52 52 0 0 1 200 430 Z" fill="#FDF3E3"/>
+    <path d="M 224 430 A 52 52 0 0 1 328 430 Z" fill="#FDF3E3"/>
+  </g>
+  <g transform="translate(114, 294)">
+    <rect width="122" height="44" rx="8" fill="#EF4444"/>
+    <rect x="16" y="0" width="18" height="44" fill="#FDF3E3"/>
+    <rect x="52" y="0" width="18" height="44" fill="#FDF3E3"/>
+    <rect x="88" y="0" width="18" height="44" fill="#FDF3E3"/>
+  </g>
+  <g fill="#FDE047">
+    <rect x="52" y="234" width="14" height="22" rx="2"/><rect x="76" y="234" width="14" height="22" rx="2"/>
+    <rect x="140" y="196" width="16" height="24" rx="2"/><rect x="168" y="196" width="16" height="24" rx="2"/>
+    <rect x="140" y="236" width="16" height="24" rx="2"/><rect x="168" y="236" width="16" height="24" rx="2"/>
+  </g>
+  <rect x="34" y="446" width="356" height="44" rx="12" fill="#1E2B68"/>
+  <text x="52" y="473" fill="#FDF3E3" font-family="sans-serif" font-weight="900" font-size="18">CITY FOLK · 城市漫游指南盲盒</text>
+  <g transform="translate(468, 54) rotate(7)">
+    <rect width="240" height="314" rx="22" fill="#EF4444" stroke="#1E2B68" stroke-width="3"/>
+    <rect x="18" y="18" width="204" height="178" rx="14" fill="#FDF3E3"/>
+    <circle cx="120" cy="106" r="52" fill="#1E2B68"/>
+    <circle cx="120" cy="106" r="24" fill="#FACC15"/>
+    <text x="24" y="236" fill="#FDF3E3" font-family="sans-serif" font-weight="900" font-size="22">EDITION #02</text>
+    <text x="24" y="264" fill="#FEE2E2" font-family="monospace" font-size="12">RISO PRINT · MAGNET</text>
+  </g>
+  <g transform="translate(432, 134) rotate(-5)">
+    <rect width="246" height="320" rx="22" fill="#1E2B68" stroke="#F97316" stroke-width="3.5"/>
+    <rect x="18" y="18" width="210" height="184" rx="14" fill="#FACC15"/>
+    <polygon points="44,180 112,72 184,180" fill="#EF4444"/>
+    <circle cx="164" cy="72" r="24" fill="#1E2B68"/>
+    <text x="22" y="238" fill="#FDF3E3" font-family="sans-serif" font-weight="900" font-size="24">CITY FOLK</text>
+    <text x="22" y="264" fill="#FDE047" font-family="monospace" font-size="12">BLIND BOX · SERIES 01</text>
+    <rect x="22" y="280" width="96" height="22" rx="11" fill="#F97316"/>
+    <text x="38" y="295" fill="#FFFFFF" font-family="monospace" font-size="10">COLLECTIBLE</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <defs>
+    <linearGradient id="p6-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7F1E5"/>
+      <stop offset="65%" stop-color="#EAE0CE"/>
+      <stop offset="100%" stop-color="#DCCCB2"/>
+    </linearGradient>
+    <linearGradient id="p6-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#p6-bg)"/>
+  <polygon points="0,0 320,0 180,520 0,520" fill="#FFFFFF" fill-opacity="0.34"/>
+  <text x="52" y="88" fill="#8C5A2B" font-family="monospace" font-size="12" letter-spacing="2.5">BR-01 · BRAND VI &amp; PACKAGING</text>
+  <text x="52" y="150" fill="#23160E" font-family="Georgia, serif" font-weight="700" font-size="48">SOLSTICE</text>
+  <text x="52" y="198" fill="#23160E" font-family="Georgia, serif" font-weight="700" font-size="42">ROAST</text>
+  <line x1="52" y1="222" x2="190" y2="222" stroke="#1D4ED8" stroke-width="3"/>
+  <text x="52" y="256" fill="#5C4332" font-family="sans-serif" font-size="15">至日精品挂耳咖啡 · 45° 光影烫金礼盒</text>
+  <g transform="translate(52, 312)">
+    <rect x="0" y="0" width="52" height="72" rx="10" fill="#23160E"/>
+    <rect x="64" y="0" width="52" height="72" rx="10" fill="#D97706"/>
+    <rect x="128" y="0" width="52" height="72" rx="10" fill="#1D4ED8"/>
+    <rect x="192" y="0" width="52" height="72" rx="10" fill="#FAF6EE" stroke="#C6B59B"/>
+    <text x="0" y="92" fill="#5C4332" font-family="monospace" font-size="11">ESPRESSO · GOLD FOIL · KLEIN</text>
+  </g>
+  <polygon points="365,402 560,466 742,386 550,334" fill="#23160E" fill-opacity="0.18"/>
+  <g transform="translate(534, 248)">
+    <polygon points="0,-136 168,-58 0,20 -168,-58" fill="#3B2518" stroke="#FDE68A" stroke-opacity="0.35"/>
+    <polygon points="-168,-58 0,20 0,184 -168,106" fill="#24160E"/>
+    <polygon points="0,20 168,-58 168,106 0,184" fill="#180F09"/>
+    <polygon points="-46,-76 48,-76 0,-28" fill="url(#p6-gold)"/>
+    <circle cx="0" cy="-94" r="14" fill="url(#p6-gold)"/>
+    <polygon points="-168,8 0,86 0,132 -168,54" fill="#1D4ED8"/>
+    <polygon points="0,86 168,8 168,54 0,132" fill="#1E40AF"/>
+    <text x="-140" y="42" fill="#FFFFFF" font-family="monospace" font-weight="700" font-size="13" transform="skewY(25)">SOLSTICE · 06</text>
+    <circle cx="84" cy="72" r="24" fill="none" stroke="url(#p6-gold)" stroke-width="2.5"/>
+    <text x="66" y="76" fill="#FDE68A" font-family="monospace" font-size="10">DRIP</text>
+  </g>
+</svg>

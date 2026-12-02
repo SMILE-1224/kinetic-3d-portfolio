@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#080C18"/>
+  <rect x="34" y="28" width="732" height="464" rx="22" fill="#0F1629" stroke="#6366F1" stroke-opacity="0.45"/>
+  <text x="60" y="68" fill="#818CF8" font-family="monospace" font-size="12" letter-spacing="2">FRAME 02 // MATERIAL INSPECTOR &amp; FIGMA TOKEN EXPORT</text>
+  <text x="60" y="106" fill="#F8FAFC" font-family="sans-serif" font-weight="800" font-size="26">实时材质球对比与研发代码一键同步</text>
+  <!-- 3 Material Preset Balls -->
+  <g transform="translate(60, 138)">
+    <rect width="208" height="168" rx="16" fill="#151E36" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <circle cx="104" cy="74" r="46" fill="#38BDF8" fill-opacity="0.85"/>
+    <circle cx="88" cy="58" r="14" fill="#FFFFFF" fill-opacity="0.7"/>
+    <text x="20" y="148" fill="#E2E8F0" font-family="monospace" font-size="11">01 · FROSTED GLASS</text>
+  </g>
+  <g transform="translate(284, 138)">
+    <rect width="208" height="168" rx="16" fill="#151E36" stroke="#6366F1" stroke-opacity="0.5"/>
+    <circle cx="104" cy="74" r="46" fill="#6366F1" fill-opacity="0.9"/>
+    <circle cx="88" cy="58" r="16" fill="#F59E0B" fill-opacity="0.75"/>
+    <text x="20" y="148" fill="#E2E8F0" font-family="monospace" font-size="11">02 · CHROME IRIDESCENT</text>
+  </g>
+  <g transform="translate(508, 138)">
+    <rect width="232" height="168" rx="16" fill="#151E36" stroke="#F59E0B" stroke-opacity="0.5"/>
+    <circle cx="116" cy="74" r="46" fill="#F59E0B" fill-opacity="0.85"/>
+    <circle cx="100" cy="58" r="14" fill="#FEF3C7" fill-opacity="0.8"/>
+    <text x="20" y="148" fill="#E2E8F0" font-family="monospace" font-size="11">03 · AMBER ACRYLIC</text>
+  </g>
+  <!-- Bottom JSON / CSS Token Diff Card -->
+  <g transform="translate(60, 326)">
+    <rect width="680" height="140" rx="16" fill="#090E1B" stroke="#1E293B"/>
+    <text x="22" y="34" fill="#34D399" font-family="monospace" font-size="12">// AUTO-GENERATED DESIGN TOKENS (FIGMA + CSS)</text>
+    <text x="22" y="64" fill="#93C5FD" font-family="monospace" font-size="13">--lumina-glass-ior: 1.52;   --lumina-blur: 24px;</text>
+    <text x="22" y="92" fill="#FBBF24" font-family="monospace" font-size="13">--lumina-accent: #6366F1;   --lumina-spark: #F59E0B;</text>
+    <text x="22" y="120" fill="#C084FC" font-family="monospace" font-size="13">exportStatus: "SYNCED TO 36 COMPONENTS IN 0.4s"</text>
+  </g>
+</svg>
