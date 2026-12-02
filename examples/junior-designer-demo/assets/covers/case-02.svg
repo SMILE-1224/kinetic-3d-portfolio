@@ -1,29 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
   <defs>
-    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.78"/>
+    <pattern id="p2-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94A3B8" fill-opacity="0.22"/>
+    </pattern>
+    <linearGradient id="p2-card1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#1D4ED8"/>
     </linearGradient>
-    <radialGradient id="rg" cx="72%" cy="32%" r="58%">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.48"/>
-      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#111317" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="p2-card2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="p2-card3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
   </defs>
-  <rect width="800" height="520" rx="28" fill="#111317"/>
-  <rect width="800" height="520" rx="28" fill="url(#rg)"/>
-  <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
-    <line x1="60" y1="0" x2="60" y2="520"/><line x1="740" y1="0" x2="740" y2="520"/>
-    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="430" x2="800" y2="430"/>
+  <rect width="800" height="520" fill="#0B111E"/>
+  <rect width="800" height="520" fill="url(#p2-dots)"/>
+  <rect x="36" y="28" width="728" height="44" rx="14" fill="#11192B" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <circle cx="62" cy="50" r="5" fill="#EF4444"/><circle cx="80" cy="50" r="5" fill="#F59E0B"/><circle cx="98" cy="50" r="5" fill="#10B981"/>
+  <text x="128" y="54" fill="#E2E8F0" font-family="monospace" font-size="13" font-weight="700">AURA NOTES // INFINITE MOODBOARD CANVAS</text>
+  <rect x="652" y="38" width="96" height="24" rx="12" fill="#2563EB"/>
+  <text x="674" y="54" fill="#FFFFFF" font-family="monospace" font-size="11">AI SYNC</text>
+  <path d="M 272 215 C 340 215, 340 160, 405 160" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <path d="M 555 245 C 555 310, 440 300, 390 330" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <circle cx="272" cy="215" r="5" fill="#38BDF8"/>
+  <circle cx="405" cy="160" r="5" fill="#38BDF8"/>
+  <circle cx="555" cy="245" r="5" fill="#F59E0B"/>
+  <circle cx="390" cy="330" r="5" fill="#F59E0B"/>
+  <g transform="translate(64, 118) rotate(-5)">
+    <rect width="210" height="224" rx="18" fill="#151F35" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="14" y="14" width="182" height="128" rx="12" fill="url(#p2-card1)"/>
+    <circle cx="148" cy="60" r="34" fill="#FFFFFF" fill-opacity="0.24"/>
+    <rect x="14" y="156" width="110" height="12" rx="6" fill="#E2E8F0" fill-opacity="0.9"/>
+    <rect x="14" y="178" width="154" height="8" rx="4" fill="#64748B"/>
+    <rect x="14" y="194" width="96" height="8" rx="4" fill="#475569"/>
   </g>
-  <circle cx="560" cy="240" r="130" fill="url(#g1)" opacity="0.88"/>
-  <rect x="430" y="140" width="220" height="220" rx="34" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" transform="rotate(-8 540 250)"/>
-  <circle cx="620" cy="170" r="36" fill="#38BDF8" opacity="0.92"/>
-  <rect x="64" y="42" width="190" height="28" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
-  <text x="80" y="61" fill="#E5E7EB" font-family="monospace" font-size="13" font-weight="700">02 / AI PRODUCT UX</text>
-  <text x="64" y="252" fill="#FFFFFF" font-family="sans-serif" font-size="50" font-weight="900" letter-spacing="-1">AURA NOTES</text>
-  <text x="64" y="294" fill="#38BDF8" font-family="monospace" font-size="16" font-weight="700" letter-spacing="2">SPATIAL CANVAS UI</text>
-  <rect x="64" y="328" width="150" height="6" rx="3" fill="#3B82F6"/>
-  <rect x="224" y="328" width="52" height="6" rx="3" fill="#38BDF8"/>
-  <text x="64" y="476" fill="rgba(255,255,255,0.55)" font-family="monospace" font-size="12">ZHIXIA STUDIO // CURATED EDITORIAL CASE</text>
+  <g transform="translate(412, 98) rotate(4)">
+    <rect width="224" height="182" rx="18" fill="#151F35" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="14" y="14" width="196" height="104" rx="12" fill="url(#p2-card2)"/>
+    <polygon points="56,102 104,44 152,102" fill="#FFFFFF" fill-opacity="0.28"/>
+    <text x="16" y="142" fill="#F8FAFC" font-family="sans-serif" font-weight="700" font-size="14">Lighting Ref #09</text>
+    <text x="16" y="162" fill="#94A3B8" font-family="monospace" font-size="11">WARM AMBER · 3200K</text>
+  </g>
+  <g transform="translate(310, 276) rotate(-2)">
+    <rect width="248" height="148" rx="18" fill="#151F35" stroke="#A855F7" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect x="14" y="14" width="106" height="120" rx="12" fill="url(#p2-card3)"/>
+    <text x="134" y="46" fill="#F8FAFC" font-family="sans-serif" font-weight="800" font-size="16">AURA AI</text>
+    <text x="134" y="68" fill="#C084FC" font-family="monospace" font-size="11">AUTO CLUSTER</text>
+    <rect x="134" y="84" width="96" height="10" rx="5" fill="#334155"/>
+    <rect x="134" y="84" width="72" height="10" rx="5" fill="#A855F7"/>
+    <rect x="134" y="106" width="84" height="10" rx="5" fill="#334155"/>
+    <rect x="134" y="106" width="56" height="10" rx="5" fill="#38BDF8"/>
+  </g>
+  <g transform="translate(664, 294)">
+    <circle cx="0" cy="0" r="38" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/>
+    <circle cx="0" cy="0" r="24" fill="#38BDF8" fill-opacity="0.25"/>
+    <line x1="-18" y1="0" x2="18" y2="0" stroke="#FFFFFF" stroke-width="1.2"/>
+    <line x1="0" y1="-18" x2="0" y2="18" stroke="#FFFFFF" stroke-width="1.2"/>
+    <rect x="-34" y="46" width="68" height="22" rx="11" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="-24" y="61" fill="#E2E8F0" font-family="monospace" font-size="10">#38BDF8</text>
+  </g>
+  <g transform="translate(36, 444)">
+    <rect width="728" height="52" rx="16" fill="#11192B" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="20" y="31" fill="#94A3B8" font-family="monospace" font-size="12">EXTRACTED PALETTE</text>
+    <rect x="180" y="11" width="96" height="30" rx="8" fill="#1D4ED8"/>
+    <rect x="286" y="11" width="96" height="30" rx="8" fill="#38BDF8"/>
+    <rect x="392" y="11" width="96" height="30" rx="8" fill="#F59E0B"/>
+    <rect x="498" y="11" width="96" height="30" rx="8" fill="#A855F7"/>
+    <rect x="604" y="11" width="104" height="30" rx="8" fill="#F8FAFC"/>
+  </g>
 </svg>

@@ -5,7 +5,7 @@
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kanit:wght@700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kanit:wght@700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 ```
 
 ---
@@ -197,3 +197,31 @@ Keep the signature **Obsidian `#0C0C0C` ↔ Pure White `#FFFFFF rounded-t-[48px]
    - **Kinetic Ribbon Dividers**: `.kinetic-ribbon-band` full-bleed typographic bands scrolled cleanly inside the shared marquee rAF loop.
    - **Floating Orbit Chips**: Desktop-only `.hero-orbit-chip` (`hidden <= 1024px`) so `390px` mobile stays clean.
 6. **Mobile Navbar (`<= 640px`)**: Hide desktop search/modal/SFX buttons below `1024px–1180px`, compact `.nav-shell` to `height: 48px; overflow: hidden;` so mobile never overflows `390px`.
+
+
+---
+
+## 6. v2.0 Flagship Component CSS Specs
+
+1. **Living Portrait Multi-Expression Layers (`.hero-avatar-layers`)**:
+   - Stack `calm` (in-flow `position: relative`) with `wink` and `wow` (`position: absolute; inset: 0; width: 100%; height: 100%; margin: auto; pointer-events: none;`).
+   - Animate opacity crossfade (`0.22s ease`) via `.hero-avatar-layer.is-active { opacity: 1; }`, and attach the squash-bounce poke animation to `.hero-avatar-stage.is-poked .hero-avatar-layers` (not individual `<img>` nodes) so all layers bounce as one solid 3D figurine.
+2. **4-Mode 3D Exhibition Pavilion (`.works-3d-pavilion`)**:
+   - Always set `.works-3d-pavilion { overflow: clip; }` (never `overflow: hidden`) and `.works-3d-pavilion[hidden], .works-gallery-grid[hidden] { display: none !important; }`.
+   - Project-reactive pavilion lighting uses CSS custom properties `--stage-c1` and `--stage-c2` synced to the active project's palette.
+   - Diagonal 3D Glass Stack (`.works-3d-pavilion[data-layout="diagonal"]`): dim pedestal (`opacity: 0.22`), add translucent edge highlights on `.work-3d-face-front`, and illuminate `.work-3d-card.is-diag-hovered .work-3d-face-front` with `var(--stage-c2)` border + `color-mix()` ambient glow.
+3. **Full-Screen Awwwards / Locomotive 3-Act Case Theater (`.case-theater-panel`)**:
+   - `.case-theater-panel { width: 100% !important; max-width: 100% !important; height: 100dvh; display: flex; flex-direction: column; }`.
+   - Enforce `.case-theater-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }` and `.case-theater-scroll > * { flex-shrink: 0; }`.
+   - Lock background scrollbar while open (`document.documentElement.style.overflowY = "hidden"`, restored to `""` on close) so there is strictly **1 scrollbar**.
+4. **macOS Gaussian Magnification Floating Dock (`.quick-float-bar`)**:
+   - Centered bottom frosted glass capsule: `left: 50%; right: auto; bottom: 18px; transform: translateX(-50%); border-radius: 22px; padding: 8px 12px; gap: 8px; backdrop-filter: blur(22px) saturate(160%);`.
+   - Hidden state: `transform: translateX(-50%) translateY(24px) scale(0.95); opacity: 0; pointer-events: none;`.
+   - `.dock-item`: `44×44px` squircle (`border-radius: 13px; transform-origin: center bottom;`), floating tooltip via `::after { content: attr(data-dock-tip); }`.
+   - Mobile (`<= 640px`): shrink to `38×38px`, `max-width: calc(100vw - 16px)`, and hide `::after` tooltips to guarantee `0px` horizontal overflow.
+5. **60fps Mechanical Rolling Odometer & Emerald Morphing Pill**:
+   - `.odo-slot { display: inline-block; height: 1.08em; overflow: hidden; vertical-align: bottom; }`
+   - `.odo-reel { display: flex; flex-direction: column; transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }`
+   - `.is-morphed`: emerald gradient pill (`#10B981 → #059669`, `#34D399` border, `#ffffff` text).
+6. **Lab Creative Playground (`.lab-playground-grid`)**:
+   - 2-column Bento row (`1.05fr 0.95fr`, `1fr` below `900px`) pairing `#fontStudioCard` (4 distinct `[data-font-style]` poster themes: `kinetic` Kanit, `luxe` Playfair Display italic gold, `avant` Syne neon gradient, `swiss` JetBrains Mono blueprint grid) and `#doodlePadCard` (`height: 230px; touch-action: none; cursor: crosshair; dot-grid #090b11;`).

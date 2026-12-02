@@ -7,8 +7,8 @@
   <meta name="description" content="大三视觉传达与数字媒体交互设计作品集：涵盖产品 UI 系统、品牌包装 VI、三维字体动效、实时调色实验室与校园策展全案。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kanit:wght@700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kanit:wght@700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Outfit:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=render3d" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 </head>
 <body>
@@ -49,6 +49,7 @@
           <span class="status-dot"></span>
           <span>求职/约稿联系</span>
         </button>
+        <button id="soundToggleBtn" type="button" class="nav-theme-btn nav-sound-btn" aria-pressed="false" aria-label="开启影棚物理微声效" title="开启影棚物理微声效（快门 / 3D 拨盘 / 翻转）">🔇</button>
         <button id="themeToggleBtn" type="button" class="nav-theme-btn" aria-label="切换暗夜/浅色模式" title="切换暗夜/浅色模式">◐</button>
         <button id="mobileMenuBtn" type="button" class="nav-mobile-btn" aria-label="打开菜单">
           <span></span><span></span>
@@ -71,9 +72,10 @@
   </header>
 
   <main>
-    <!-- 1. MotionSites 全视口无边框首屏 + 盲盒 3D 女生设计师形象 -->
-    <section id="top" class="hero-stage">
+    <!-- 1. MotionSites 全视口无边框首屏 + 强磁吸互动 3D 盲盒设计师形象 -->
+    <section id="top" class="hero-stage" data-hero-light="klein">
       <canvas id="heroWebglCanvas" class="hero-webgl-canvas" aria-hidden="true"></canvas>
+      <canvas id="heroParticleCanvas" class="hero-particle-canvas" aria-hidden="true"></canvas>
       <div class="hero-grid-overlay" aria-hidden="true"></div>
       <div id="heroAtmoGlow" class="hero-atmo-glow" aria-hidden="true"></div>
       <div class="hero-bottom-glow" aria-hidden="true"></div>
@@ -103,27 +105,55 @@
             <span id="heroTitleLine1" class="hero-giant-cn">林知夏,</span>
             <span id="heroTitleLine2" class="hero-giant-en">ZHIXIA STUDIO</span>
           </h1>
-          <div id="heroAvatarWrap" class="hero-avatar-stage">
+          <div id="heroAvatarWrap" class="hero-avatar-stage" role="button" tabindex="0" aria-label="与 3D 设计师形象互动拍照" title="移动鼠标看我追踪你 · 点击我按快门 📸">
+            <div class="hero-avatar-orbit-ring" aria-hidden="true"></div>
             <div class="hero-avatar-halo" aria-hidden="true"></div>
-            <img src="./assets/hero-avatar-3d.png" alt="林知夏 3D 盲盒潮玩设计师形象" class="hero-avatar-img" decoding="async" draggable="false" />
+            <div id="avatarPolaroidCard" class="avatar-polaroid-card" aria-hidden="true">
+              <div class="polaroid-frame">
+                <img id="polaroidSnapImg" src="./assets/hero-avatar-3d.png" alt="" />
+                <span class="polaroid-stamp">LIVE SNAP</span>
+              </div>
+              <div class="polaroid-meta">
+                <strong id="polaroidShotNo">SHOT #01</strong>
+                <span id="polaroidLightTag">克莱因蓝棚拍</span>
+              </div>
+            </div>
+            <div id="avatarCameraFlash" class="avatar-camera-flash" aria-hidden="true"></div>
+            <div id="avatarSpeechBubble" class="avatar-speech-bubble" role="status" aria-live="polite">
+              <span>👋 移动鼠标看我追踪你 · 点我按快门切换表情 📸</span>
+            </div>
+            <div class="hero-avatar-plinth" aria-hidden="true"></div>
+            <div class="hero-avatar-layers">
+              <img src="./assets/hero-avatar-3d.png" alt="林知夏 3D 盲盒潮玩设计师形象" class="hero-avatar-img hero-avatar-layer is-active" data-expr="calm" decoding="async" draggable="false" />
+              <img src="./assets/hero-avatar-3d-wink.png" alt="" class="hero-avatar-img hero-avatar-layer" data-expr="wink" aria-hidden="true" decoding="async" draggable="false" />
+              <img src="./assets/hero-avatar-3d-wow.png" alt="" class="hero-avatar-img hero-avatar-layer" data-expr="wow" aria-hidden="true" decoding="async" draggable="false" />
+            </div>
           </div>
         </div>
 
         <div class="hero-bottom-bar">
           <div class="hero-bottom-left">
+            <div class="hero-light-bar">
+              <span class="mono-tag hero-light-label">STUDIO LIGHTING</span>
+              <div id="heroLightSwitcher" class="hero-light-switcher" role="group" aria-label="实时棚拍光效切换">
+                <button type="button" class="hero-light-btn active" data-light="klein">克莱因蓝棚拍</button>
+                <button type="button" class="hero-light-btn" data-light="amber">暖阳胶片光</button>
+                <button type="button" class="hero-light-btn" data-light="cyber">赛博霓虹光</button>
+              </div>
+            </div>
             <p class="hero-lead">
               专注可落地的 <strong>B/C 端产品 UI 规范、新消费品牌包装、动态字体海报与摄影后期调色</strong>。GPA 3.91/4.0（前 5%），大三即刻接受 2027 暑期实习面试与创意视觉合作。
             </p>
             <div class="hero-cta-group">
-              <a href="#sec-works" class="btn-pill-primary">
-                <span>浏览 9 大精选案例</span>
+              <a href="#sec-works" class="btn-pill-primary btn-magnetic">
+                <span id="heroWorksCountText">浏览 11 大精选案例</span>
                 <span>↗</span>
               </a>
-              <a href="#sec-lab" class="btn-pill-outline">
+              <a href="#sec-lab" class="btn-pill-outline btn-magnetic">
                 <span>视觉调色实验室</span>
                 <span>↗</span>
               </a>
-              <button id="heroCopyWechatBtn" type="button" class="btn-pill-ghost">
+              <button id="heroCopyWechatBtn" type="button" class="btn-pill-ghost btn-magnetic">
                 <span>复制微信 zhixia_design_demo</span>
               </button>
             </div>
@@ -155,7 +185,7 @@
       <img src="./assets/prop-prism.png" alt="" class="about-prop prop-br" data-parallax="0.16" aria-hidden="true" />
 
       <div class="shell about-shell">
-        <span class="mono-kicker">01 / ABOUT THE JUNIOR DESIGNER</span>
+        <span class="mono-kicker">01 / About</span>
         <h2 class="display-xl about-heading" data-kinetic-heading>
           ABOUT
           <span class="about-avatar-chip"><img src="./assets/hero-avatar-3d.png" alt="林知夏" /></span>
@@ -166,15 +196,15 @@
         </p>
         <div class="about-pillars-strip">
           <div class="about-pillar-cell">
-            <span class="mono-tag">PRODUCT UI &amp; TOKENS</span>
+            <span class="mono-tag">Product UI &amp; Tokens</span>
             <p>具备 Figma Variables、WCAG 无障碍校准与研发走查实战能力。</p>
           </div>
           <div class="about-pillar-cell">
-            <span class="mono-tag">BRAND &amp; PACKAGING</span>
+            <span class="mono-tag">Brand &amp; Packaging</span>
             <p>覆盖标志推导、印前专色校色与 Blender 4K 产品棚拍级渲染。</p>
           </div>
           <div class="about-pillar-cell">
-            <span class="mono-tag">INTERNSHIP READY</span>
+            <span class="mono-tag">Internship ready</span>
             <p>GPA 专业前 5%，支持 2027 暑期连续 4-6 个月全职实习到岗。</p>
           </div>
         </div>
@@ -186,7 +216,7 @@
       <div class="shell">
         <div class="sheet-head">
           <div>
-            <span class="mono-kicker dark-ink">02 / CURATED DESIGN CASE STUDIES</span>
+            <span class="mono-kicker dark-ink">02 / Selected works</span>
             <h2 class="display-xl dark-ink" data-kinetic-heading>FEATURED<br />WORKS</h2>
           </div>
           <p class="sheet-lead dark-muted">
@@ -205,12 +235,62 @@
 
         <div class="editorial-toolbar">
           <div id="workFilterButtons" class="pill-group light-pills"></div>
-          <div class="search-wrap">
-            <input id="workSearchInput" type="search" placeholder="搜索案例：PULSE / Figma / 咖啡 / Rive / Blender..." aria-label="搜索设计案例" />
+          <div class="toolbar-right-tools">
+            <div id="workViewSwitcher" class="view-mode-switcher" role="tablist" aria-label="作品展示模式切换">
+              <button type="button" class="view-mode-btn active" data-view="ring" aria-pressed="true">🌀 3D 环形剧场</button>
+              <button type="button" class="view-mode-btn" data-view="coverflow" aria-pressed="false">◈ 3D 景深扇廊</button>
+              <button type="button" class="view-mode-btn" data-view="diagonal" aria-pressed="false">◫ 3D 斜向片廊</button>
+              <button type="button" class="view-mode-btn" data-view="grid" aria-pressed="false">⊞ 网格平铺</button>
+            </div>
+            <div class="search-wrap">
+              <input id="workSearchInput" type="search" placeholder="搜索案例：PULSE / Figma / 咖啡 / Rive / Blender..." aria-label="搜索设计案例" />
+            </div>
           </div>
         </div>
 
-        <div id="worksGrid" class="works-gallery-grid"></div>
+        <!-- 3D 空间环形旋转展台（默认视图） -->
+        <div id="works3dPavilion" class="works-3d-pavilion" data-layout="ring" aria-label="3D 环形旋转作品展台">
+          <div class="works-3d-topbar">
+            <span class="works-3d-hint">
+              <i class="works-3d-pulse-dot" aria-hidden="true"></i>
+              环形 / 景深 / 斜向片廊切换 · 悬停抽离 · 拖拽旋转 · ←/→ 切卡 · Space 翻转
+            </span>
+            <span id="stageCountBadge" class="works-3d-counter">01 / 11</span>
+          </div>
+
+          <div id="works3dStage" class="works-3d-stage">
+            <div class="works-3d-ambient-glow" aria-hidden="true"></div>
+            <div class="works-3d-pedestal" aria-hidden="true"></div>
+            <div id="works3dRing" class="works-3d-ring"></div>
+            <div id="works3dEmpty" class="works-3d-empty" hidden>暂无匹配的筛选案例，请切换分类或清空搜索关键词。</div>
+          </div>
+
+          <div class="works-3d-dock">
+            <div class="stage-active-info">
+              <div class="stage-active-meta">
+                <span id="stageActiveCode" class="stage-code-pill">UI-01</span>
+                <span id="stageActiveCat" class="stage-cat-pill">PRODUCT UI · DESIGN SYSTEM</span>
+              </div>
+              <h3 id="stageActiveTitle" class="stage-active-title">PULSE 空间音频与情绪歌单 App 全链路交互重构</h3>
+              <p id="stageActiveSub" class="stage-active-sub">面向 Z 世代通勤与专注场景的深色空间声场播放器，构建 48 个响应式 Figma Tokens 与动效曲线。</p>
+              <div id="stageActiveKpis" class="stage-active-kpis"></div>
+            </div>
+
+            <div class="stage-dock-actions">
+              <div class="stage-controls-row">
+                <button id="stagePrevBtn" type="button" class="stage-ctrl-btn" aria-label="上一件作品">← 上一件</button>
+                <button id="stageFlipBtn" type="button" class="stage-ctrl-btn stage-flip-btn" aria-pressed="false">🔄 翻转参数面</button>
+                <button id="stageAutoBtn" type="button" class="stage-ctrl-btn is-active" aria-pressed="true">⏸ 暂停巡航</button>
+                <button id="stageNextBtn" type="button" class="stage-ctrl-btn" aria-label="下一件作品">下一件 →</button>
+              </div>
+              <button id="stageOpenDrawerBtn" type="button" class="stage-open-btn">进入全屏三幕展厅 ↗</button>
+            </div>
+          </div>
+
+          <div id="stageDots" class="stage-dots" role="tablist" aria-label="快速定位展台作品"></div>
+        </div>
+
+        <div id="worksGrid" class="works-gallery-grid" hidden></div>
       </div>
     </section>
 
@@ -219,7 +299,7 @@
       <div class="shell">
         <div class="sheet-head">
           <div>
-            <span class="mono-kicker">03 / DESIGN METHODOLOGY</span>
+            <span class="mono-kicker">03 / Design workflow</span>
             <h2 class="display-xl" data-kinetic-heading>CREATIVE<br />WORKFLOWS</h2>
           </div>
           <p class="sheet-lead">将四条核心设计能力线凝练为随滚动层层锁定的立体卡片，呈现从调研洞察到落地的完整思路。</p>
@@ -240,7 +320,7 @@
       <div class="shell">
         <div class="sheet-head">
           <div>
-            <span class="mono-kicker">04 / LIVE COLOR GRADING STUDIO &amp; 3D PASS</span>
+            <span class="mono-kicker">04 / Color grading lab &amp; 3D pass</span>
             <h2 class="display-xl" data-kinetic-heading>INTERACTIVE<br />VISUAL LAB</h2>
           </div>
           <div>
@@ -255,10 +335,15 @@
           <article id="gradingLabCard" class="bento-card">
             <div class="grading-header">
               <div>
-                <span class="mono-kicker">BEFORE / AFTER SPLIT GRADING LAB</span>
+                <span class="mono-kicker">Before / After split grading</span>
                 <h3 class="grading-title">实时双帘色彩分级与风格色板工作台</h3>
               </div>
               <div class="grading-actions">
+                <div id="gradingModelSwitcher" class="grading-model-group" role="group" aria-label="3D 渲染几何形态切换">
+                  <button type="button" class="grading-model-btn active" data-model="prism">晶体棱镜</button>
+                  <button type="button" class="grading-model-btn" data-model="torus">流体环结</button>
+                  <button type="button" class="grading-model-btn" data-model="cube">建筑魔方</button>
+                </div>
                 <div id="gradingPresets" class="grading-preset-group">
                   <button type="button" class="grading-preset-btn active" data-preset="klein">克莱因画报</button>
                   <button type="button" class="grading-preset-btn" data-preset="amber">暖阳胶片</button>
@@ -302,7 +387,7 @@
 
           <article id="lanyardStage" class="bento-card bento-lanyard-stage">
             <div class="lanyard-anchor-rail">
-              <span class="mono-tag">INTERACTIVE 3D PASS · DRAG &amp; FLING</span>
+              <span class="mono-tag">Interactive 3D pass · Drag &amp; flip</span>
               <button id="lanyardFlipBtn" type="button" class="lanyard-flip-btn">翻转背面 ↻</button>
             </div>
             <canvas id="lanyardRopeCanvas" class="lanyard-rope-canvas" aria-hidden="true"></canvas>
@@ -311,8 +396,8 @@
                 <div class="lanyard-face lanyard-face-front">
                   <div class="lanyard-slot" aria-hidden="true"></div>
                   <div class="lanyard-front-head">
-                    <span class="mono-tag">ZX // STUDIO PASS</span>
-                    <span class="lanyard-id-pill">2027 · INTERNSHIP OPEN</span>
+                    <span class="mono-tag">ZX / Studio pass</span>
+                    <span class="lanyard-id-pill">2027 · Open for internship</span>
                   </div>
                   <div class="lanyard-avatar-stage">
                     <img src="./assets/hero-avatar-3d.png" alt="林知夏 3D 设计师工牌" class="lanyard-avatar-img" draggable="false" />
@@ -328,7 +413,7 @@
                 <div class="lanyard-face lanyard-face-back">
                   <div class="lanyard-slot" aria-hidden="true"></div>
                   <div class="lanyard-back-top">
-                    <span class="mono-kicker">JUNIOR DESIGNER CREDENTIAL</span>
+                    <span class="mono-kicker">Designer credential</span>
                     <h3>求职与商业视觉合作凭证</h3>
                     <p>视觉传达与数字媒体交互大三在读（GPA 3.91/4.0），2027 暑期可全职实习 4-6 个月，欢迎内推面试与品牌约稿。</p>
                   </div>
@@ -345,6 +430,89 @@
             <div class="lanyard-hint mono-tag">按住工牌任意拖拽甩动 · 点击右上角翻转查看履历</div>
           </article>
         </div>
+
+        <!-- 5.6 彩蛋互动区：大牌海报字体试衣间 (Font In Logo) + 灵感手绘涂鸦板 (Recent Design) -->
+        <div class="lab-playground-grid">
+          <article id="fontStudioCard" class="bento-card font-studio-card">
+            <div class="grading-header">
+              <div>
+                <span class="mono-kicker">Font in logo · Type specimen</span>
+                <h3 class="grading-title">大牌海报字体试衣间</h3>
+              </div>
+              <button id="fontStudioCopyBtn" type="button" class="grading-copy-btn">复制字体 CSS ↗</button>
+            </div>
+
+            <div class="font-studio-input-row">
+              <input id="fontStudioInput" type="text" maxlength="28" value="ZHIXIA STUDIO" placeholder="输入品牌名或海报标题..." aria-label="输入品牌或标题文字" />
+              <div class="font-quick-words" role="group" aria-label="快捷示例词">
+                <button type="button" class="font-quick-word active" data-word="ZHIXIA STUDIO">ZHIXIA</button>
+                <button type="button" class="font-quick-word" data-word="LUMINA AI">LUMINA AI</button>
+                <button type="button" class="font-quick-word" data-word="SOLSTICE">SOLSTICE</button>
+                <button type="button" class="font-quick-word" data-word="林知夏 2027">林知夏</button>
+              </div>
+            </div>
+
+            <div id="fontStylePills" class="font-style-pills" role="tablist" aria-label="切换 4 种海报字体风格">
+              <button type="button" class="font-style-pill active" data-style="kinetic" aria-selected="true">KINETIC 运动黑体</button>
+              <button type="button" class="font-style-pill" data-style="luxe" aria-selected="false">LUXE 高定衬线</button>
+              <button type="button" class="font-style-pill" data-style="avant" aria-selected="false">AVANT 先锋潮牌</button>
+              <button type="button" class="font-style-pill" data-style="swiss" aria-selected="false">SWISS 工业等宽</button>
+            </div>
+
+            <div id="fontPreviewStage" class="font-preview-stage" data-font-style="kinetic">
+              <div class="font-stage-grid-bg" aria-hidden="true"></div>
+              <div id="fontPreviewWord" class="font-preview-word">ZHIXIA STUDIO</div>
+              <div id="fontSpecimenMeta" class="font-specimen-meta">Kanit · 900 Black · 运动速度感主视觉</div>
+            </div>
+
+            <div class="font-studio-sliders">
+              <label class="grading-slider-row" for="fontTrackSlider">
+                <span>字距 Track</span>
+                <input id="fontTrackSlider" type="range" min="-0.04" max="0.24" step="0.01" value="0.02" />
+                <output id="fontTrackVal">+0.02em</output>
+              </label>
+              <label class="grading-slider-row" for="fontScaleSlider">
+                <span>字号 Scale</span>
+                <input id="fontScaleSlider" type="range" min="0.75" max="1.35" step="0.05" value="1.00" />
+                <output id="fontScaleVal">1.00x</output>
+              </label>
+            </div>
+          </article>
+
+          <article id="doodlePadCard" class="bento-card doodle-pad-card">
+            <div class="grading-header">
+              <div>
+                <span class="mono-kicker">Interactive doodle · Live sketch</span>
+                <h3 class="grading-title">随手涂鸦 &amp; 灵感签名板</h3>
+              </div>
+              <div class="doodle-action-btns">
+                <button id="doodleUndoBtn" type="button" class="doodle-tool-btn" title="撤销上一笔">↶ 撤销</button>
+                <button id="doodleClearBtn" type="button" class="doodle-tool-btn" title="清空画布">清空</button>
+                <button id="doodleSaveBtn" type="button" class="grading-copy-btn">导出 PNG ↗</button>
+              </div>
+            </div>
+
+            <div class="doodle-toolbar">
+              <div class="doodle-swatches" role="group" aria-label="画笔颜色">
+                <button type="button" class="doodle-swatch-btn active" data-color="#2563EB" style="--swatch:#2563EB;" aria-label="克莱因蓝"></button>
+                <button type="button" class="doodle-swatch-btn" data-color="#F59E0B" style="--swatch:#F59E0B;" aria-label="琥珀金"></button>
+                <button type="button" class="doodle-swatch-btn" data-color="#F43F5E" style="--swatch:#F43F5E;" aria-label="霓虹玫红"></button>
+                <button type="button" class="doodle-swatch-btn" data-color="#F8FAFC" style="--swatch:#F8FAFC;" aria-label="极简纯白"></button>
+              </div>
+              <div class="doodle-sizes" role="group" aria-label="画笔粗细">
+                <button type="button" class="doodle-size-btn" data-size="3" aria-label="细笔">细</button>
+                <button type="button" class="doodle-size-btn active" data-size="7" aria-label="中笔">中</button>
+                <button type="button" class="doodle-size-btn" data-size="13" aria-label="粗笔">粗</button>
+              </div>
+              <button id="doodleGlowToggle" type="button" class="doodle-tool-btn is-active" aria-pressed="true">✨ 霓虹笔触</button>
+            </div>
+
+            <div id="doodleCanvasWrap" class="doodle-canvas-wrap">
+              <canvas id="doodleCanvas" class="doodle-canvas" aria-label="灵感手绘涂鸦画布"></canvas>
+              <span id="doodleHint" class="doodle-hint">按住画布随手涂鸦或签名 · 支持撤销与 PNG 导出</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -353,7 +521,7 @@
       <div class="shell">
         <div class="sheet-head">
           <div>
-            <span class="mono-kicker">05 / CAPABILITIES &amp; CAMPUS MILESTONES</span>
+            <span class="mono-kicker">05 / Capabilities &amp; timeline</span>
             <h2 class="display-xl" data-kinetic-heading>INTERNSHIP<br />&amp; SERVICES</h2>
           </div>
           <p class="sheet-lead">覆盖大厂设计团队最看重的组件规范力与一线品牌最看重的商业转化落地力，点击任意卡片即可直接带参预约。</p>
@@ -363,7 +531,7 @@
 
         <div class="sub-block-header">
           <div>
-            <span class="mono-kicker">TIMELINE / INTERNSHIP &amp; HONORS</span>
+            <span class="mono-kicker">Timeline · Internship &amp; honors</span>
             <h3 class="sub-block-title">实习实训、校园策展主创与竞赛获奖履历</h3>
           </div>
         </div>
@@ -376,7 +544,7 @@
       <div class="shell">
         <div class="sheet-head">
           <div>
-            <span class="mono-kicker dark-ink">06 / CREATIVE TOOLKIT &amp; CAPABILITY RADAR</span>
+            <span class="mono-kicker dark-ink">06 / Tool stack &amp; analytics</span>
             <h2 class="display-xl dark-ink" data-kinetic-heading>TOOL STACK<br />&amp; ANALYTICS</h2>
           </div>
           <p class="sheet-lead dark-muted">横跨平面排版、产品系统设计、动态原型与 Blender 三维渲染的工具链路矩阵。</p>
@@ -388,10 +556,10 @@
           <div class="editorial-panel">
             <div class="panel-head">
               <div>
-                <span class="mono-tag dark-ink">01 / SIX-AXIS DESIGN RADAR</span>
+                <span class="mono-tag dark-ink">01 / Six-axis capability radar</span>
                 <h3>六维视觉与产品交互能力雷达</h3>
               </div>
-              <span class="mono-badge">GPA TOP 5%</span>
+              <span class="mono-badge">GPA Top 5%</span>
             </div>
             <div id="radarChart" class="echart-radar-box"></div>
           </div>
@@ -399,10 +567,10 @@
           <div class="editorial-panel">
             <div class="panel-head">
               <div>
-                <span class="mono-tag dark-ink">02 / 42+ WORKS DISTRIBUTION</span>
+                <span class="mono-tag dark-ink">02 / Works distribution</span>
                 <h3>42+ 作品全量方向构成</h3>
               </div>
-              <span class="mono-badge">4 TRACKS</span>
+              <span class="mono-badge">4 Tracks</span>
             </div>
             <div class="donut-split">
               <div id="donutChart" class="echart-donut-box"></div>
@@ -419,27 +587,27 @@
       <div class="shell contact-shell">
         <div class="contact-hero-grid">
           <div>
-            <span class="mono-kicker">07 / INTERNSHIP &amp; COMMISSION</span>
+            <span class="mono-kicker">07 / Contact &amp; brief</span>
             <h2 class="display-xl contact-giant-title" data-kinetic-heading>LET'S<br />CREATE</h2>
             <p class="contact-lead">无论是 2027 暑期 UI/交互实习邀约，还是新消费品牌 VI、活动海报、校园文创或 Blender 产品渲染需求，欢迎带着你的参考图与时间节点来聊聊。</p>
             <div class="contact-info-grid">
               <div class="contact-meta-card">
-                <span class="mono-tag">WECHAT / DIRECT</span>
+                <span class="mono-tag">WeChat</span>
                 <strong class="contact-meta-val">zhixia_design_demo</strong>
                 <button id="copyWechatContactBtn" type="button" class="btn-inline-copy">复制微信号 ↗</button>
               </div>
               <div class="contact-meta-card">
-                <span class="mono-tag">EMAIL / PORTFOLIO PDF</span>
+                <span class="mono-tag">Email · Portfolio PDF</span>
                 <strong class="contact-meta-val">hello@zhixia-studio.example</strong>
                 <span class="contact-meta-sub">可发送 48 页高清 PDF 作品集</span>
               </div>
               <div class="contact-meta-card">
-                <span class="mono-tag">INTERNSHIP WINDOW</span>
+                <span class="mono-tag">Internship window</span>
                 <strong class="contact-meta-val">2027 暑期 4-6 个月</strong>
                 <span class="contact-meta-sub">支持线上面试与现场笔试</span>
               </div>
               <div class="contact-meta-card">
-                <span class="mono-tag">DELIVERY STANDARD</span>
+                <span class="mono-tag">Delivery standard</span>
                 <strong class="contact-meta-val">Figma / AI / Blender</strong>
                 <span class="contact-meta-sub">交付可编辑源文件 + 2 轮精修</span>
               </div>
@@ -447,7 +615,7 @@
           </div>
 
           <div class="contact-form-panel">
-            <span class="mono-tag">30-SECOND BRIEF GENERATOR</span>
+            <span class="mono-tag">Quick brief generator</span>
             <h3>快速生成约稿 / 面试沟通卡片</h3>
             <div class="form-field">
               <label for="inqCategory">01 / 沟通类型</label>
@@ -499,98 +667,136 @@
     </section>
   </main>
 
-  <!-- 右侧深度 Bento 作品详情抽屉 -->
-  <div id="workDrawer" class="drawer-backdrop" hidden aria-hidden="true">
+  <!-- 全屏沉浸式 Awwwards / Locomotive 三幕电影画报作品展厅 -->
+  <div id="workDrawer" class="drawer-backdrop case-theater-backdrop" hidden aria-hidden="true">
     <div class="drawer-overlay" id="drawerOverlay"></div>
-    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-      <div class="drawer-progress-track"><div id="drawerProgressFill" class="drawer-progress-fill"></div></div>
-      <div class="drawer-top-bar">
-        <div class="drawer-top-badges">
-          <span id="drawerCatBadge" class="mono-badge"></span>
-          <span id="drawerCodeBadge" class="mono-code-badge"></span>
-          <span id="drawerIndexBadge" class="mono-tag drawer-index-badge">CASE 01 / 09</span>
+    <aside class="drawer-panel case-theater-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-progress-track case-scroll-track"><div id="drawerProgressFill" class="drawer-progress-fill"></div></div>
+
+      <!-- 悬浮毛玻璃影院顶栏 -->
+      <header class="drawer-top-bar case-topbar">
+        <div class="case-topbar-left">
+          <button id="drawerBackBtn" type="button" class="case-back-btn">← 返回展厅</button>
+          <span id="drawerCodeBadge" class="mono-code-badge">UI-01</span>
+          <span id="drawerIndexBadge" class="mono-tag drawer-index-badge">CASE 01 / 11</span>
+          <span id="drawerCatBadge" class="case-cat-chip">PRODUCT UI</span>
         </div>
-        <span class="drawer-kbd-hint mono-tag">← → 切换案例 · ESC 关闭</span>
-        <button id="drawerCloseBtn" class="drawer-close-btn" type="button" aria-label="关闭抽屉">✕</button>
-      </div>
-
-      <div class="drawer-scroll-body">
-        <!-- A. 暗夜沉浸式画报头图区 -->
-        <section class="drawer-hero-stage drawer-bento-item">
-          <div class="drawer-hero-aura" aria-hidden="true"></div>
-          <div class="drawer-meta-pills">
-            <span id="drawerRoleBadge" class="drawer-meta-chip"></span>
-            <span id="drawerTimelineBadge" class="drawer-meta-chip"></span>
-            <div id="drawerTagPills" class="drawer-tags-inline"></div>
-          </div>
-          <h3 id="drawerTitle" class="drawer-title"></h3>
-          <p id="drawerSubtitle" class="drawer-subtitle"></p>
-          <div id="drawerMainImgBox" class="drawer-main-img-box" title="点击全屏放大查看">
-            <img id="drawerMainImg" src="" alt="案例大图" />
-            <span class="drawer-zoom-hint">点击全屏放大 ↗</span>
-          </div>
-        </section>
-
-        <!-- B. 3 列动态 KPI 指标 Bento 带 -->
-        <section id="drawerKpiGrid" class="drawer-kpi-grid drawer-bento-item" aria-label="核心成果指标"></section>
-
-        <!-- C. 非对称黑白双栏对比：痛点挑战 vs 破局策略 -->
-        <section class="drawer-narrative-grid drawer-bento-item">
-          <article class="drawer-card-challenge">
-            <span class="mono-kicker">01 / PROBLEM CHALLENGE</span>
-            <h4>背景痛点与设计挑战</h4>
-            <p id="drawerProblem"></p>
-          </article>
-          <article class="drawer-card-strategy">
-            <span class="mono-kicker dark-ink">02 / STRATEGIC SOLUTION</span>
-            <h4>视觉推导与破局策略</h4>
-            <p id="drawerSolution"></p>
-          </article>
-        </section>
-
-        <!-- D. 4 节点设计流程管线 -->
-        <section class="drawer-bento-card drawer-process-card drawer-bento-item">
-          <div class="drawer-card-head">
-            <span class="mono-tag dark-ink">03 / END-TO-END DESIGN PIPELINE</span>
-            <h4>从洞察到落地的四步推演路径</h4>
-          </div>
-          <div id="drawerProcessFlow" class="drawer-process-flow"></div>
-        </section>
-
-        <!-- E. 交互式色板 & 技术标签条 -->
-        <section class="drawer-bento-card drawer-palette-card drawer-bento-item">
-          <div class="drawer-card-head">
-            <span class="mono-tag dark-ink">04 / INTERACTIVE COLOR SYSTEM</span>
-            <h4>项目视觉色彩体系（点击任意色块复制 HEX）</h4>
-          </div>
-          <div id="drawerPaletteStrip" class="drawer-palette-strip"></div>
-        </section>
-
-        <!-- F. 2x2 编号核心亮点 Bento 砖块 -->
-        <section class="drawer-bento-card drawer-highlights-wrap drawer-bento-item">
-          <div class="drawer-card-head">
-            <span class="mono-tag dark-ink">05 / VERIFIED HIGHLIGHTS</span>
-            <h4>核心落地亮点与量化反馈</h4>
-          </div>
-          <div id="drawerHighlights" class="drawer-highlights-grid"></div>
-        </section>
-
-        <!-- G. 蓝图文件后缀式交付清单 -->
-        <section class="drawer-bento-card drawer-deliverables-wrap drawer-bento-item">
-          <div class="drawer-card-head">
-            <span class="mono-tag dark-ink">06 / DELIVERABLE BLUEPRINTS</span>
-            <h4>标准化可验证交付物清单</h4>
-          </div>
-          <div id="drawerDeliverables" class="drawer-deliverables-grid"></div>
-        </section>
-      </div>
-
-      <div class="drawer-footer-bar">
-        <div class="drawer-work-switch">
-          <button id="drawerPrevWorkBtn" type="button" class="drawer-switch-btn">← 上一作品</button>
-          <button id="drawerNextWorkBtn" type="button" class="drawer-switch-btn drawer-switch-next">下一作品 →</button>
+        <span class="drawer-kbd-hint mono-tag">← / → 切换案例 · ESC 返回</span>
+        <div class="case-topbar-right">
+          <button id="drawerLiveBtn" type="button" class="drawer-live-btn" hidden>体验在线交互 ↗</button>
+          <button id="drawerInquireBtn" type="button" class="case-top-inquire-btn">咨询同类合作 ↗</button>
+          <button id="drawerCloseBtn" class="drawer-close-btn case-close-btn" type="button" aria-label="关闭展厅">✕</button>
         </div>
-        <button id="drawerInquireBtn" type="button" class="btn-pill-primary" style="flex:1;justify-content:center;">咨询同类合作 / 索要原文件 ↗</button>
+      </header>
+
+      <!-- 全屏可滚动三幕画报内容流 -->
+      <div id="caseScrollBody" class="drawer-scroll-body case-theater-scroll">
+        <!-- ACT I · 全宽电影感头图 + 巨型杂志排版 KPI + 无框展示画板 -->
+        <section class="drawer-hero-stage case-hero-act">
+          <div class="case-hero-spotlight" aria-hidden="true"></div>
+          <div class="case-hero-inner">
+            <div class="case-hero-meta-row">
+              <span id="drawerRoleBadge" class="case-meta-pill"></span>
+              <span id="drawerTimelineBadge" class="case-meta-pill"></span>
+              <div id="drawerTagPills" class="drawer-tags-inline"></div>
+            </div>
+            <h2 id="drawerTitle" class="case-hero-title"></h2>
+            <p id="drawerSubtitle" class="case-hero-subtitle"></p>
+
+            <!-- 建筑感杂志大数字 KPI 条（去 SaaS 小框） -->
+            <div id="drawerKpiGrid" class="case-hero-kpis" aria-label="核心成果指标"></div>
+
+            <!-- 无框交互式电影主视觉舞台 -->
+            <div id="drawerMainImgBox" class="drawer-main-img-box case-hero-media" title="点击全屏灯箱放大查看">
+              <img id="drawerMainImg" src="" alt="案例主视觉大图" />
+              <span class="drawer-zoom-hint">点击全屏灯箱放大 ↗</span>
+            </div>
+            <div id="drawerGalleryStrip" class="drawer-gallery-strip case-hero-filmstrip" hidden aria-label="案例多图分镜切换"></div>
+          </div>
+        </section>
+
+        <!-- ACT II · Locomotive 左侧粘性目录 × 右侧杂志滚动画廊 -->
+        <section class="case-split-act">
+          <aside class="case-sticky-aside" aria-label="案例档案与章节目录">
+            <div class="case-dossier-block">
+              <span class="case-aside-kicker">PROJECT DOSSIER</span>
+              <dl id="caseDossierSpecs" class="case-dossier-list"></dl>
+            </div>
+
+            <nav id="caseTocNav" class="case-toc-nav" aria-label="章节滚动追踪">
+              <span class="case-aside-kicker">CHAPTERS</span>
+              <button type="button" class="case-toc-item is-active" data-toc-target="#caseSecChallenge"><i>01</i><span>背景痛点与挑战</span></button>
+              <button type="button" class="case-toc-item" data-toc-target="#caseSecStrategy"><i>02</i><span>视觉推导与破局</span></button>
+              <button type="button" class="case-toc-item" data-toc-target="#caseSecProcess"><i>03</i><span>四步推演路径</span></button>
+              <button type="button" class="case-toc-item" data-toc-target="#caseSecVisuals"><i>04</i><span>全幅视觉与色系</span></button>
+              <button type="button" class="case-toc-item" data-toc-target="#caseSecDeliverables"><i>05</i><span>落地亮点与交付</span></button>
+            </nav>
+
+            <div class="case-aside-footer">
+              <div id="caseAsideSwatches" class="case-aside-swatches" aria-label="点击复制项目色值"></div>
+              <button id="caseAsideInquireBtn" type="button" class="case-aside-cta">索要原文件 / 咨询合作 ↗</button>
+            </div>
+          </aside>
+
+          <div class="case-editorial-stream">
+            <!-- 01 Challenge -->
+            <article id="caseSecChallenge" class="case-chapter" data-case-sec="01">
+              <span class="case-chapter-kicker">01 / THE CHALLENGE</span>
+              <h3 class="case-chapter-heading">背景痛点与设计挑战</h3>
+              <p id="drawerProblem" class="case-pull-quote"></p>
+            </article>
+
+            <!-- 02 Strategy -->
+            <article id="caseSecStrategy" class="case-chapter" data-case-sec="02">
+              <span class="case-chapter-kicker">02 / STRATEGIC BREAKTHROUGH</span>
+              <h3 class="case-chapter-heading">视觉推导与破局策略</h3>
+              <div class="case-strategy-callout">
+                <p id="drawerSolution"></p>
+              </div>
+            </article>
+
+            <!-- 03 Process -->
+            <article id="caseSecProcess" class="case-chapter" data-case-sec="03">
+              <span class="case-chapter-kicker">03 / DESIGN PIPELINE</span>
+              <h3 class="case-chapter-heading">从洞察到落地的四步推演</h3>
+              <div id="drawerProcessFlow" class="case-swiss-process"></div>
+            </article>
+
+            <!-- 04 Visual Reel & Palette Wall -->
+            <article id="caseSecVisuals" class="case-chapter" data-case-sec="04">
+              <span class="case-chapter-kicker">04 / VISUAL EXHIBITION &amp; COLOR SYSTEM</span>
+              <h3 class="case-chapter-heading">全幅分镜画板与品牌色彩体系</h3>
+              <div id="caseVisualReel" class="case-visual-reel"></div>
+              <div id="drawerPaletteStrip" class="case-color-wall"></div>
+            </article>
+
+            <!-- 05 Highlights & Deliverables -->
+            <article id="caseSecDeliverables" class="case-chapter" data-case-sec="05">
+              <span class="case-chapter-kicker">05 / IMPACT &amp; DELIVERABLES</span>
+              <h3 class="case-chapter-heading">量化落地亮点与交付清单</h3>
+              <div id="drawerHighlights" class="case-impact-list"></div>
+              <div id="drawerDeliverables" class="case-deliverable-strip"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ACT III · Awwwards 标志性巨幅「下一件作品预告幕」 -->
+        <section class="case-next-section" aria-label="切换上下作品">
+          <div class="case-next-nav-row">
+            <button id="drawerPrevWorkBtn" type="button" class="case-prev-link">← 上一作品</button>
+            <span class="mono-tag">NEXT EXHIBITION · 点击巨幕无缝切场</span>
+          </div>
+          <button id="drawerNextWorkBtn" type="button" class="case-next-curtain" aria-label="进入下一件作品">
+            <img id="nextCurtainBg" class="case-next-bg" src="" alt="" aria-hidden="true" />
+            <div class="case-next-scrim" aria-hidden="true"></div>
+            <div class="case-next-content">
+              <span id="nextCurtainCode" class="case-next-code">NEXT CASE · UI-02</span>
+              <h3 id="nextCurtainTitle" class="case-next-title"></h3>
+              <p id="nextCurtainSub" class="case-next-sub"></p>
+            </div>
+            <span class="case-next-orb" aria-hidden="true">↗</span>
+          </button>
+        </section>
       </div>
     </aside>
   </div>
@@ -632,19 +838,30 @@
     </div>
   </div>
 
-  <!-- 滚动后浮现右下角悬浮工具条 -->
-  <aside id="quickFloatBar" class="quick-float-bar is-at-top" aria-label="快捷工具条">
-    <button id="floatWechatBtn" type="button" class="qf-btn qf-primary">
-      <span class="status-dot"></span><span>联系我</span>
-    </button>
-    <button id="floatCmdBtn" type="button" class="qf-btn">⌘K 检索</button>
-    <button id="floatQaBtn" type="button" class="qf-btn qf-desktop-only">✨ 问答</button>
-    <a href="#top" class="qf-btn" aria-label="返回顶部">↑</a>
+  <!-- macOS 底部磁吸放大玻璃 Dock 栏 -->
+  <aside id="quickFloatBar" class="quick-float-bar is-at-top" aria-label="macOS 磁吸快捷 Dock">
+    <a href="#top" class="dock-item" data-dock-tip="返回顶部" aria-label="返回顶部"><span class="dock-icon">🏠</span></a>
+    <a href="#sec-works" class="dock-item" data-dock-tip="3D 作品展厅" aria-label="前往 3D 作品展厅"><span class="dock-icon">🌀</span></a>
+    <a href="#sec-lab" class="dock-item" data-dock-tip="调色 &amp; 涂鸦实验" aria-label="前往视觉实验室"><span class="dock-icon">🎨</span></a>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button id="floatSoundBtn" type="button" class="dock-item" data-dock-tip="影棚微声效" aria-pressed="false" aria-label="切换影棚物理微声效"><span class="dock-icon">🔇</span></button>
+    <button id="floatCmdBtn" type="button" class="dock-item" data-dock-tip="快速检索 ⌘K" aria-label="快速检索"><span class="dock-icon">⌘</span></button>
+    <button id="floatQaBtn" type="button" class="dock-item" data-dock-tip="互动快问快答" aria-label="打开互动快问快答"><span class="dock-icon">✨</span></button>
+    <button id="floatWechatBtn" type="button" class="dock-item is-accent" data-dock-tip="复制微信联系" aria-label="复制联系微信号"><span class="dock-icon">💬</span><i class="dock-live-dot" aria-hidden="true"></i></button>
   </aside>
+
+  <!-- 履历行鼠标跟随悬浮预览卡（桌面端） -->
+  <div id="expHoverPreview" class="exp-hover-preview" aria-hidden="true">
+    <img id="expHoverImg" src="./assets/covers/case-01-3d.jpg" alt="" />
+    <div class="exp-hover-meta">
+      <span id="expHoverCode" class="mono-tag">EXP-01</span>
+      <strong id="expHoverMetric">研发效率 +32%</strong>
+    </div>
+  </div>
 
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./data.js"></script>
-  <script src="./app.js"></script>
+  <script src="./data.js?v=render3d"></script>
+  <script src="./app.js?v=render3d"></script>
 </body>
 </html>

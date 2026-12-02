@@ -65,3 +65,27 @@ Choose the interactive lab engine that showcases authentic domain fluency:
 3. **One-Click Service/Course/Experience Inquiry**: Populate `#inqCategory` and `#inqTopic`, smooth-scroll to `#sec-contact`, flash `.is-highlighted`, and copy contact template.
 4. **Zero-Typing Quick Preference Chips (`#inqQuickTags`)**: Toggleable chips auto-joining into `#inqDeliverable`.
 5. **Drawer Prev/Next Continuous Browsing (`#drawerPrevWorkBtn` / `#drawerNextWorkBtn`)** + scroll-revealed `#quickFloatBar`.
+
+
+---
+
+## 8. v2.0 Flagship Kinetic Engines (`app.js` Blueprints)
+
+1. **Multi-Mode 3D Exhibition Pavilion (`initWorks3dCarousel`)**:
+   - Unified engine supporting `"ring"`, `"coverflow"`, and `"diagonal"` inside `#works3dPavilion` (`pavilion.dataset.layout = layoutMode`), sharing card DOM, 180° flip (`.is-flipped`), project-reactive `--stage-c1`/`--stage-c2` lighting, drag scrubbing, dot pagination, and keyboard nav (`←`/`→`/`Space`/`Enter`).
+   - **Diagonal 3D Glass Stack (`layoutMode === "diagonal"`)**: Wrap `diff = i - cfPos` circularly for `n > 2`, arrange along responsive isometric spine (`stepX/stepY/stepZ`), and interpolate per-card `hoverLifts[i]` (`0..1` at `0.18` lerp per rAF frame) to pull hovered cards smoothly forward (`+118px` Z, `-34px` Y, straightened `rotateY/X/Z`, `+0.10` scale, `+160` zIndex). Set `el.style.pointerEvents = op < 0.05 ? "none" : "auto"` so invisible off-stack slices never block hover/clicks.
+2. **Full-Screen 3-Act Editorial Case Study Theater (`openWorkDrawer` + `initCaseTheaterScrollSpy`)**:
+   - Locks `document.documentElement.style.overflowY = "hidden"` on open (`""` on close) for a single scrollbar.
+   - Populates Act I hero media + multi-frame filmstrip switcher (`#drawerGalleryStrip` — works with `w.gallery` arrays combining 3D studio renders & vector specs), Act II sticky dossier + live 5-chapter Scroll-Spy TOC (`#caseTocNav` tracking `#caseScrollBody.scrollTop`), Behance full-width visual reel + 4-slab click-to-copy color wall, and Act III giant `NEXT CASE` preview curtain (`#drawerNextWorkBtn`) smoothly scrolling `#caseScrollBody` back to top on switch.
+3. **Living Portrait Multi-Expression + Polaroid Sync + Web Audio SFX**:
+   - `setAvatarExpr(expr, holdMs)` toggles `.is-active` across `calm`/`wink`/`wow` layers.
+   - Triggered by: click shutter poke (alternating `wink`/`wow` for `2400ms` + syncing `#polaroidSnapImg.src` via an explicit literal path map `{ wink: "./assets/hero-avatar-3d-wink.png", wow: "./assets/hero-avatar-3d-wow.png" }`), hover peek (`wow`), 3-mode studio lighting switcher (`klein`→`calm`, `amber`→`wink`, `cyber`→`wow`), and subtle `7.5s` ambient micro-wink when visible & idle.
+   - `playSfx(type)`: zero-asset Web Audio API synthesizer (`shutter`, `tick`, `flip`, `chime`, `switch`) gated by `sfxEnabled`, synced bidirectionally between `#soundToggleBtn` (header) and `#floatSoundBtn` (Dock).
+4. **60fps Mechanical Rolling Odometer (`renderOdometer`) & Morphing Pill (`morphButtonFeedback`)**:
+   - `renderOdometer(el, targetStr, staggerDelay)`: builds per-digit `.odo-slot > .odo-reel` (`0..9`) once per shape pattern and shifts each reel via `translateY(-${digit * 1.08}em)` for `#heroMetricsGrid` and `#stageCountBadge`.
+   - `morphButtonFeedback(originEl)`: strictly guards `originEl.tagName === "BUTTON" || originEl.tagName === "A"` (and skips small swatch chips), saves `originEl.dataset.origHtml` once, toggles `.is-morphed` (`✓ 已复制` or `✓` inside `.dock-icon`), and restores cleanly after `1750ms`.
+5. **macOS Gaussian Magnification Dock (`initMacosDock`)**:
+   - Fine-pointer desktop only (`!prefers-reduced-motion`): on `pointermove`, computes `scale = 1 + 0.44 * Math.exp(-(d * d) / (2 * 56 * 56))`, `liftY = -(scale - 1) * 24`, and dynamic horizontal margins; lerps in rAF and automatically stops rAF once settled (`0%` idle CPU).
+6. **Font In Logo Type Specimen + Neon Doodle Pad (`initTypeAndDoodlePlayground`)**:
+   - **Font Studio**: live text input + 4 quick words + 4 distinct typography presets (`kinetic`/`luxe`/`avant`/`swiss`) + `--fs-track` & `--fs-scale` sliders + CSS copy button with Morphing Pill.
+   - **Doodle Pad**: DPR-aware `<canvas id="doodleCanvas">`, pointer-captured smooth quadratic Bézier strokes stored in normalized `[0..1]` coordinates (`strokes[]`) so Undo and window Resize redraw crisply with zero blur, 4 color swatches, 3 brush widths, `shadowBlur` neon toggle, and 2× PNG download (`zhixia-doodle-sketch.png`).

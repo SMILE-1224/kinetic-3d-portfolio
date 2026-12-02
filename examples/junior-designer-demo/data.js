@@ -25,7 +25,12 @@ window.PORTFOLIO_DATA = {
       role: "核心交互 & Design System 主创",
       timeline: "5 周 · 个人端到端全案",
       tags: ["Figma Variables", "Design System", "Lottie"],
-      cover: "./assets/covers/case-01.svg",
+      cover: "./assets/covers/case-01-3d.jpg",
+      gallery: [
+        { src: "./assets/covers/case-01-3d.jpg", label: "01 3D 影棚主视觉 · 空间声场交互样机" },
+        { src: "./assets/covers/case-01-b.jpg", label: "02 48 组双态语义化 Design Token 玻璃组件" },
+        { src: "./assets/covers/case-01.svg", label: "03 全链路交互界面与组件规范标注" }
+      ],
       palette: ["#0B1021", "#2563EB", "#60A5FA", "#F59E0B"],
       metrics: [
         { value: "48 组", label: "Dark/Light 语义化 Token" },
@@ -187,7 +192,12 @@ window.PORTFOLIO_DATA = {
       role: "独立品牌视觉 & 包装 3D 渲染",
       timeline: "3 周 · 商业签约落地",
       tags: ["Brand VI", "Packaging 3D", "Typography"],
-      cover: "./assets/covers/case-06.svg",
+      cover: "./assets/covers/case-06-3d.jpg",
+      gallery: [
+        { src: "./assets/covers/case-06-3d.jpg", label: "01 4K 商业包装棚拍 · 45° 至日烫金礼盒" },
+        { src: "./assets/covers/case-06-b.jpg", label: "02 品牌 VI 延展物料与快闪周边全家福" },
+        { src: "./assets/covers/case-06.svg", label: "03 45° 几何标志推导与印刷刀版规范" }
+      ],
       palette: ["#1C1917", "#2563EB", "#F59E0B", "#F5F2EB"],
       metrics: [
         { value: "5 款", label: "独立风味挂耳与刀版盒落地" },
@@ -303,6 +313,86 @@ window.PORTFOLIO_DATA = {
         "沉淀一套可直接用于个人主页与活动宣传的视觉材质库"
       ],
       deliverables: ["21 张高清海报组图", "Blender 材质与工程参考", "排版构图复盘文档"]
+    },
+    {
+      id: "ai-lumina",
+      code: "AI-01",
+      intent: "hr",
+      category: "ui",
+      catLabel: "AI PRODUCT · NODE WORKSPACE",
+      title: "LUMINA AI 多模态灵感节点与实时材质生成助手",
+      subtitle: "面向三维与视觉设计师的节点式 AI 生成工作台：支持文本+参考图混合驱动 3D 材质球并一键导出 Figma Token。",
+      role: "AI 产品交互架构 & 节点系统主创",
+      timeline: "6 周 · 跨学科 AI 设计旗舰作品",
+      tags: ["AI Workflow", "Node Canvas", "Design Token"],
+      cover: "./assets/covers/case-10.svg",
+      liveUrl: "#sec-lab",
+      liveLabel: "体验 3D 实时调色交互 ↗",
+      gallery: [
+        { src: "./assets/covers/case-10.svg", label: "01 主视觉与节点画布" },
+        { src: "./assets/covers/case-10-b.svg", label: "02 材质参数与 Token 导出" },
+        { src: "./assets/covers/case-10-c.svg", label: "03 移动端灵感伴侣" }
+      ],
+      palette: ["#090D1A", "#6366F1", "#38BDF8", "#F59E0B"],
+      metrics: [
+        { value: "0.4s", label: "材质球同步生成 Figma Token 耗时" },
+        { value: "36 组", label: "自动联动更新的组件样式变量" },
+        { value: "-52%", label: "设计师跨工具调参往返步数" }
+      ],
+      process: [
+        { step: "01", title: "生成痛点调研", desc: "访谈 18 位设计生，解决传统对话框 Prompt 难复现材质参数的问题。" },
+        { step: "02", title: "可视化节点流", desc: "拆分为 Prompt / Style LoRA / 实时 GLSL 预览三段式连线画布。" },
+        { step: "03", title: "研发 Token 桥接", desc: "打通材质光影参数与 CSS / Figma Variables 自动映射规范。" },
+        { step: "04", title: "多端伴侣适配", desc: "补齐 iPad 触控白板与手机语音采图无缝推送闭环。" }
+      ],
+      problem: "传统 AI 生图工具依赖长段文字盲抽，设计师难以精确控制材质粗糙度、折射率并将结果同步回产品设计系统。",
+      solution: "引入可视化三段节点画布与实时 3D 材质球预览面板，所见即所得调参并一键导出 Figma / CSS 语义化变量。",
+      highlights: [
+        "支持多图分镜拆解展示（主画布 / 参数对比 / 多端伴侣），完整呈现端到端设计推演",
+        "将 AI 生成流程从“盲盒提示词”重构为可复用、可微调的工程化节点工作流",
+        "提供实时 GLSL 预览与 36 组组件 Token 自动同步规范"
+      ],
+      deliverables: ["Figma 节点系统原型", "材质 Token JSON 规范", "多端响应式标注稿"]
+    },
+    {
+      id: "md-nebula",
+      code: "MD-01",
+      intent: "client",
+      category: "motion",
+      catLabel: "3D PRODUCT · PACKAGING FILM",
+      title: "NEBULA 3D 透明潮玩耳机动态包装与三维宣传短片",
+      subtitle: "为新锐声学品牌打造的半透明耳机 Blender Cycles 4K 宣传短片、三灯棚拍材质拆解与烫银磁吸礼盒刀版全案。",
+      role: "三维渲染主创 & 包装结构设计",
+      timeline: "4 周 · 商业级 3D 视觉与包装全案",
+      tags: ["Blender 4K", "Packaging 3D", "Lighting Rig"],
+      cover: "./assets/covers/case-11-3d.jpg",
+      liveUrl: "#sec-lab",
+      liveLabel: "前往 3D 材质光影实验室 ↗",
+      gallery: [
+        { src: "./assets/covers/case-11-3d.jpg", label: "01 4K Cycles 棚拍 · 半透明声学腔体主视觉" },
+        { src: "./assets/covers/case-11-b.jpg", label: "02 精密动圈爆炸图与烫银磁吸礼盒" },
+        { src: "./assets/covers/case-11-c.svg", label: "03 烫银礼盒印刷模切刀版图" }
+      ],
+      palette: ["#0A0814", "#EC4899", "#38BDF8", "#F59E0B"],
+      metrics: [
+        { value: "4K 24fps", label: "Blender Cycles 棚拍级渲染输出" },
+        { value: "1.49 IOR", label: "半透明 PC 壳体物理折射校准" },
+        { value: "3 套", label: "可量产烫银专色包装刀版文件" }
+      ],
+      process: [
+        { step: "01", title: "声学美学定位", desc: "提炼“透明机械腔体 + 霓虹声波光环”的年轻潮玩识别锚点。" },
+        { step: "02", title: "三灯棚拍布光", desc: "搭建 5600K 主光、洋红轮廓背光与内部金铜动圈折射层级。" },
+        { step: "03", title: "4K 动态分镜", desc: "制作 15 秒耳机爆炸装配与声波粒子共振三维宣传镜头。" },
+        { step: "04", title: "印前刀版交付", desc: "输出含模切线、压痕虚线与 Pantone 219C 专色标注的量产文件。" }
+      ],
+      problem: "同价位无线耳机产品视觉高度趋同，常规白底实拍图难以在社媒首发期突出半透明声学腔体的精密质感。",
+      solution: "通过 Blender Cycles 物理透明折射材质 + 霓虹双缘光影渲染，并同步延展至线下烫银磁吸礼盒，实现线上短片与线下开箱高度统一。",
+      highlights: [
+        "完整展示从 3D 主视觉、三灯棚拍布光拆解到实体包装印刷刀版的三维全链路",
+        "精准还原半透明 PC 壳体折射与内部金铜动圈机械细节",
+        "交付即可直接发印厂打样的模切/压痕/专色 UV 规范图纸"
+      ],
+      deliverables: ["Blender 4K 渲染工程与静帧", "15 秒三维宣传分镜表", "AI 矢量礼盒刀版与印前专色规范"]
     }
   ],
   stickyWorkflows: [
@@ -318,7 +408,7 @@ window.PORTFOLIO_DATA = {
         "兼具传播打卡属性的校园文创与快闪视觉延展"
       ],
       images: [
-        { src: "./assets/covers/case-06.svg", label: "SOLSTICE 咖啡 VI" },
+        { src: "./assets/covers/case-06-3d.jpg", label: "SOLSTICE 咖啡 VI" },
         { src: "./assets/covers/case-08.svg", label: "CITY FOLK 文创礼盒" },
         { src: "./assets/covers/case-07.svg", label: "BOUNDLESS 展陈" }
       ]
@@ -335,7 +425,7 @@ window.PORTFOLIO_DATA = {
         "交付开发友好的精确标注、切图及状态说明文档"
       ],
       images: [
-        { src: "./assets/covers/case-01.svg", label: "PULSE 音频系统" },
+        { src: "./assets/covers/case-01-3d.jpg", label: "PULSE 音频系统" },
         { src: "./assets/covers/case-02.svg", label: "AURA 灵感画布" },
         { src: "./assets/covers/case-05.svg", label: "PRISM 多端规范" }
       ]
@@ -352,7 +442,7 @@ window.PORTFOLIO_DATA = {
         "21+ 实验性三维排版与艺术指导视觉海报沉淀"
       ],
       images: [
-        { src: "./assets/covers/case-04.svg", label: "VELVET 音频动效" },
+        { src: "./assets/covers/case-11-3d.jpg", label: "NEBULA 3D 透明耳机" },
         { src: "./assets/covers/case-09.svg", label: "KINETIC 三维字体" },
         { src: "./assets/covers/case-03.svg", label: "ORBIT 数据动效" }
       ]
@@ -371,7 +461,7 @@ window.PORTFOLIO_DATA = {
       images: [
         { src: "./assets/covers/case-07.svg", label: "学院毕业设计展" },
         { src: "./assets/covers/case-08.svg", label: "独立书店联名框" },
-        { src: "./assets/covers/case-06.svg", label: "线下快闪店导视" }
+        { src: "./assets/covers/case-06-b.jpg", label: "SOLSTICE 线下物料" }
       ]
     }
   ],
@@ -419,6 +509,8 @@ window.PORTFOLIO_DATA = {
       tag: "实习经历 / 互联网",
       title: "某新锐数字内容平台 · 暑期体验设计实训生",
       period: "2026.07 — 2026.09",
+      cover: "./assets/covers/case-01-3d.jpg",
+      metric: "研发效率 +32%",
       detail: "参与创作工具端资产库改版与 16 枚高复用图标重绘；主导“灵感色板提取”交互流程优化，输出规范文档并配合前端完成 Pixel-level 视觉走查。",
       chips: ["Figma", "Design System", "视觉走查", "效率提升 32%"]
     },
@@ -427,6 +519,8 @@ window.PORTFOLIO_DATA = {
       tag: "策展主创 / 校园",
       title: "学院视觉与媒体设计周 · 总视觉主创 & 美术组负责人",
       period: "2026.03 — 2026.06",
+      cover: "./assets/covers/case-07.svg",
+      metric: "推文 1.2w+ 阅读",
       detail: "统筹 6 人视觉小组完成主题定位、三维金属主视觉海报、场馆导视地贴、电子导览 H5 及 500 份文创票根落地，活动主推文阅读量突破 12,000+。",
       chips: ["主视觉策划", "Blender", "印前校色", "6人团队协作"]
     },
@@ -435,6 +529,8 @@ window.PORTFOLIO_DATA = {
       tag: "竞赛奖项 / 国家级",
       title: "第 16 届全国大学生广告艺术大赛 · 省级二等奖（独立创作）",
       period: "2026.05",
+      cover: "./assets/covers/case-08.svg",
+      metric: "大广赛省二等",
       detail: "围绕城市青年慢生活洞察创作《CITY FOLK 城市漫游盲盒》，包揽前期田野调研、双色波普插画绘制及全套文创礼盒结构排版落地。",
       chips: ["大广赛获奖", "波普插画", "包装落地"]
     },
@@ -443,6 +539,8 @@ window.PORTFOLIO_DATA = {
       tag: "商业接单 / 独立",
       title: "SOLSTICE 精品咖啡等 8 个品牌视觉与新消费约稿项目",
       period: "2025.09 — 至今",
+      cover: "./assets/covers/case-06-3d.jpg",
+      metric: "客户复购 60%+",
       detail: "大二下至今独立承接本地独立咖啡、书店及科技社团品牌识别与物料设计累计 14+ 单，坚持「2 轮结构化反馈机制」，客户复购率超 60%。",
       chips: ["Brand VI", "独立接单", "按期 100% 交付"]
     },
@@ -451,6 +549,8 @@ window.PORTFOLIO_DATA = {
       tag: "学业荣誉 / 校级",
       title: "连续两学年校级一等奖学金 · 专业排名 Top 5%（3.91 / 4.0）",
       period: "2024.09 — 至今",
+      cover: "./assets/covers/case-05.svg",
+      metric: "GPA 3.91 / 4.0",
       detail: "核心课程《品牌视觉识别》《交互原型与动效》《摄影与色彩设计》《三维造型基础》均获 94+ 满绩评价，多份课程作业入选学院优秀作品年鉴。",
       chips: ["GPA 3.91/4.0", "一等奖学金", "优秀作品留档"]
     },
@@ -459,6 +559,8 @@ window.PORTFOLIO_DATA = {
       tag: "跨界共创 / 社团",
       title: "高校极客与设计共创工坊 · 设计合伙人",
       period: "2025.10 — 至今",
+      cover: "./assets/covers/case-03.svg",
+      metric: "黑客松最佳创意",
       detail: "与计算机学院开发同学长期组队参加黑客松与创业大赛，负责全部产品界面、演示短片与路演 Deck 视觉包装，多次助力团队拿下最佳创意奖。",
       chips: ["跨学科协作", "黑客松设计", "Pitch Deck"]
     }

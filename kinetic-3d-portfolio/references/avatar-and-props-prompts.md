@@ -90,3 +90,39 @@ Use 4 matching props in `#sec-about` so every domain feels 100% bespoke (always 
   3. `Sleek anodized fountain pen nib sculptural macro with subtle ink-drop highlight`
   4. `Iridescent vinyl record disc & warm-amber acoustic waveform ring`
 - **Track E · 毕业生 / 创作者通配**: Mix any 2 props from the user's major + `Minimalist 3D glossy graduation/launchpad badge prism` + `Sleek matte espresso cup or portable sketchbook`.
+
+
+---
+
+## 5. Living Portrait Multi-Expression Variants (`wink` & `wow`)
+
+To upgrade a static 3D avatar into a **MotionSites `HI, I'M MINA`-style Living Portrait**, generate 2 expression variants referencing the exact base image (`hero-avatar-3d.png`) on a pure flat solid `#08080A` obsidian background:
+
+1. **Wink Variant (`hero-avatar-3d-wink.png`)**:
+   ```text
+   Using the reference image [hero-avatar-3d.png], generate an expression variant of the EXACT SAME stylized 3D character. Preserve identical face likeness, hairstyle, glasses, outfit, handheld prop, bust-up framing, head size, and front-facing camera angle for zero-jump crossfading. Expression change: cheerful playful ONE-EYE WINK with a warm confident smile, slightly tilting the handheld prop. Pure flat solid obsidian black (#08080A) background, zero gradient, zero shadow, zero text/watermark.
+   ```
+2. **Excited / Inspired Variant (`hero-avatar-3d-wow.png`)**:
+   ```text
+   Using the reference image [hero-avatar-3d.png], generate an expression variant of the EXACT SAME stylized 3D character. Preserve identical face likeness, hairstyle, glasses, outfit, handheld prop, bust-up framing, head size, and camera angle. Expression change: delighted wide-eyed inspired "wow" smile with sparkling eyes and raised eyebrows, slightly lifting the handheld prop. Pure flat solid obsidian black (#08080A) background, zero gradient, zero shadow, zero text/watermark.
+   ```
+3. **Cutout & Pixel-Alignment Rule**:
+   - Run `cutout_avatar_rgba.py` on both raw outputs (if dark hair shadows get nibbled at `--tolerance 34`, tighten to `--tolerance 18 --feather 10`).
+   - Use Pillow to normalize both PNGs to the exact `(width, height)` and bottom-center bounding box of `hero-avatar-3d.png` so crossfading produces `0px` position shift.
+
+---
+
+## 6. Top-3 Flagship 3D Studio Render Case Covers & Multi-Frame Storyboards
+
+Instead of leaving all portfolio covers as flat vector SVGs, generate **16:10 (`1280×800`) Cinema4D / Blender Cycles studio renders** for your **Top 3 flagship cases** (1 hero cover + 1 secondary storyboard frame per case, keeping existing SVGs as Frame 3 technical schematics):
+
+- **Flagship Product UI / App Case**:
+  - *Hero*: Floating brushed-titanium dark-mode smartphone + luminous frosted-glass icon/ring on a matte obsidian pedestal, geometric glowing UI waves matching site accent colors, volumetric rim lighting, ZERO garbled text.
+  - *Frame 2*: Isometric 3D frosted-glass UI Design System cards, glossy color token spheres/capsules, tactile dials & sliders in obsidian studio space.
+- **Flagship Brand VI / Packaging Case**:
+  - *Hero*: Luxury matte textured rigid gift box + pouch + ceramic vessel on warm travertine stone under dramatic 45° golden-hour architectural sunlight & crisp diagonal shadows, embossed metallic foil motif + accent seal strip.
+  - *Frame 2*: Overhead architectural flat-lay of brand identity suite (embossed packaging, tote bag, cup with foil sleeve, brass seal, and accurate HEX color swatch cards) on travertine stone.
+- **Flagship 3D / Industrial / Hardware / Motion Case**:
+  - *Hero*: Photorealistic translucent smoky polycarbonate hero hardware floating over dark obsidian velvet revealing precision brushed copper-gold internal mechanics, encircled by luminous dual-tone glass halo rings, Apple/Nothing keynote quality, zero text.
+  - *Frame 2*: Vertically exploded-view 3D mechanical assembly hovering above an open matte-black magnetic collector gift box with metallic foil trim under volumetric rim lights.
+- **Optimization**: Center-crop & resize all renders to `1280×800` progressive JPEG (`quality=88`, ~100–210 KB each) for instant loading.

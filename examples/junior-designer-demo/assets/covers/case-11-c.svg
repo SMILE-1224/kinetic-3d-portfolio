@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#0D111C"/>
+  <text x="48" y="60" fill="#38BDF8" font-family="monospace" font-size="12" letter-spacing="2">FRAME 03 // PACKAGING DIELINE &amp; SPOT UV SPEC</text>
+  <text x="48" y="96" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="26">烫银磁吸礼盒展开刀版与专色印前规范</text>
+  <!-- Dieline Blueprint -->
+  <g transform="translate(64, 130)">
+    <rect x="0" y="80" width="130" height="180" fill="#131B2E" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="130" y="80" width="190" height="180" fill="#1A1332" stroke="#EC4899" stroke-width="2"/>
+    <rect x="320" y="80" width="130" height="180" fill="#131B2E" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="450" y="80" width="190" height="180" fill="#131B2E" stroke="#38BDF8" stroke-width="2"/>
+    <!-- Top & Bottom Flaps -->
+    <rect x="130" y="0" width="190" height="80" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="8 5"/>
+    <rect x="130" y="260" width="190" height="80" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="8 5"/>
+    <!-- Center Emblem on Front Panel -->
+    <circle cx="225" cy="170" r="46" fill="none" stroke="#EC4899" stroke-width="2.5"/>
+    <text x="192" y="175" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="16">NEBULA</text>
+    <text x="150" y="246" fill="#94A3B8" font-family="monospace" font-size="10">SPOT UV + FOIL STAMP</text>
+    <text x="480" y="175" fill="#64748B" font-family="monospace" font-size="11">BACK SPEC · 120×120mm</text>
+  </g>
+  <!-- Bottom Legend -->
+  <g transform="translate(64, 456)">
+    <line x1="0" y1="12" x2="36" y2="12" stroke="#38BDF8" stroke-width="2.5"/>
+    <text x="46" y="16" fill="#CBD5E1" font-family="monospace" font-size="11">CUT LINE (模切实线)</text>
+    <line x1="220" y1="12" x2="256" y2="12" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text x="266" y="16" fill="#CBD5E1" font-family="monospace" font-size="11">FOLD LINE (压痕虚线)</text>
+    <rect x="460" y="2" width="20" height="20" rx="4" fill="#EC4899"/>
+    <text x="488" y="16" fill="#CBD5E1" font-family="monospace" font-size="11">PANTONE 219C + SILVER FOIL</text>
+  </g>
+</svg>
